@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Timetable</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 Generated Timetable</h1>
+            <a href="/setup" class="btn-back">← Back to Setup</a>
+        </header>
+
+        <main>
+            <div class="timetable-container">
+                <h2>{{ timetable.school.name }}</h2>
+                
+                {% for class_obj in timetable.school.classes %}
+                <div class="class-section">
+                    <h3>{{ class_obj.name }}</h3>
+                    
+                    <div class="timetable-grid">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Period</th>
+                                    {% for day in timetable.school.working_days %}
+                                    <th>{{ day.name }}</th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for period in range(1, timetable.school.periods_per_day + 1) %}
+                                <tr>
+                                    <th>{{ period }}</th>
+                                    {% for day in timetable.school.working_days %}
+                                    <td>
+                                        {% set found = false %}
+                                        {% for entry in timetable.entries %}
+                                            {% if entry.class_obj.id == class_obj.id and entry.time_slot.day == day and entry.time_slot.period == period %}
+                                                <div class="subject-name">{{ entry.subject.name }}</div>
+                                                <div class="teacher-name">{{ entry.teacher.name }}</div>
+                                                <div class="room-name">{{ entry.room.name }}</div>
+                                                {% set found = true %}
+                                            {% endif %}
+                                        {% endfor %}
+                                        {% if not found %}
+                                            <span style="color: #ccc;">-</span>
+                                        {% endif %}
+                                    </td>
+                                    {% endfor %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                <div class="actions" style="margin-top: 30px;">
+                    <a href="/api/export/html" class="btn btn-primary">Download HTML</a>
+                    <a href="/api/export/csv" class="btn btn-secondary">Download CSV</a>
+                    <a href="/api/export/json" class="btn btn-secondary">Download JSON</a>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

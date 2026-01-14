@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup - AI Timetable Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Setup Your Timetable</h1>
+            <a href="/" class="btn-back">← Back to Home</a>
+        </header>
+
+        <main>
+            <div class="setup-container">
+                <!-- Step 1: School Info -->
+                <div class="setup-step">
+                    <h2>Step 1: School Information</h2>
+                    <form id="school-form">
+                        <div class="form-group">
+                            <label>School/College Name:</label>
+                            <input type="text" id="school-name" value="Example High School" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Periods Per Day:</label>
+                            <input type="number" id="periods-per-day" value="7" min="4" max="10" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create School</button>
+                    </form>
+                </div>
+
+                <!-- Step 2: Add Teachers -->
+                <div class="setup-step">
+                    <h2>Step 2: Add Teachers</h2>
+                    <form id="teacher-form">
+                        <div class="form-group">
+                            <label>Teacher ID:</label>
+                            <input type="text" id="teacher-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Teacher Name:</label>
+                            <input type="text" id="teacher-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Hours/Day:</label>
+                            <input type="number" id="teacher-max-hours" value="6" min="1" max="8">
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Add Teacher</button>
+                    </form>
+                    <div id="teachers-list" class="list-display"></div>
+                </div>
+
+                <!-- Step 3: Add Subjects -->
+                <div class="setup-step">
+                    <h2>Step 3: Add Subjects</h2>
+                    <form id="subject-form">
+                        <div class="form-group">
+                            <label>Subject ID:</label>
+                            <input type="text" id="subject-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject Name:</label>
+                            <input type="text" id="subject-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hours/Week:</label>
+                            <input type="number" id="subject-hours" value="5" min="1" max="10">
+                        </div>
+                        <div class="form-group">
+                            <label>Subject Type:</label>
+                            <select id="subject-type">
+                                <option value="theory">Theory</option>
+                                <option value="lab">Lab</option>
+                                <option value="practical">Practical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="requires-lab">
+                                Requires Lab Room
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Add Subject</button>
+                    </form>
+                    <div id="subjects-list" class="list-display"></div>
+                </div>
+
+                <!-- Step 4: Add Rooms -->
+                <div class="setup-step">
+                    <h2>Step 4: Add Rooms</h2>
+                    <form id="room-form">
+                        <div class="form-group">
+                            <label>Room ID:</label>
+                            <input type="text" id="room-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Room Name:</label>
+                            <input type="text" id="room-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Capacity:</label>
+                            <input type="number" id="room-capacity" value="40" min="10" max="200">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="is-lab">
+                                Is Lab Room
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Add Room</button>
+                    </form>
+                    <div id="rooms-list" class="list-display"></div>
+                </div>
+
+                <!-- Step 5: Add Classes -->
+                <div class="setup-step">
+                    <h2>Step 5: Add Classes</h2>
+                    <form id="class-form">
+                        <div class="form-group">
+                            <label>Class ID:</label>
+                            <input type="text" id="class-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Class Name:</label>
+                            <input type="text" id="class-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Students:</label>
+                            <input type="number" id="class-students" value="30" min="10" max="100">
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Add Class</button>
+                    </form>
+                    <div id="classes-list" class="list-display"></div>
+                </div>
+
+                <!-- Generate Button -->
+                <div class="generate-section">
+                    <button id="generate-btn" class="btn btn-success btn-large">Generate Timetable 🚀</button>
+                    <div id="result" class="result-display"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
